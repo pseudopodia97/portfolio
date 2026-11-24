@@ -1,4 +1,5 @@
 import Container from "./Container";
+import Tag from "./Tag";
 
 const myExperiences = [
   {
@@ -41,7 +42,7 @@ const myExperiences = [
 
 const MyExperience = () => {
   return (
-		<div className="bg-black">
+		<section id="experience" className="bg-black">
     <Container>
       <h2 className="text-6xl text-gray-300 font-bold w-fit mb-4">My <br />Experience</h2>
 			<p className="text-gray-300 mb-8">For 7+ years I&apos;ve built frontend products across SaaS, FinTech and banking, from an early-stage startup to IBM. Today I lead frontend work on a micro-frontend platform (Angular shell with React micro-frontends) and build AI agents and guardrails that help a small team ship quickly without breaking production.</p>
@@ -62,21 +63,17 @@ const MyExperience = () => {
 									{exp.highlights.map((h) => <li key={h}>{h}</li>)}
 								</ul>
 							)}
-							<div className="w-full sm:w-3/4 flex flex-wrap gap-4 gap-y-2 bg-black">
-								{exp.skills.map((skill) => {
-									return (
-										<span key={skill} className="text-white border-solid border-b-4 border-yellow-500">
-											{skill} &nbsp; &nbsp;
-										</span>
-									);
-								})}
+							<div className="w-full sm:w-3/4 flex flex-wrap gap-2">
+								{exp.skills.map((skill) => (
+									<Tag key={skill}>{skill}</Tag>
+								))}
 							</div>
 						</div>
 					);
 				})}
 			</div>
     </Container>
-		</div>
+		</section>
   );
 };
 

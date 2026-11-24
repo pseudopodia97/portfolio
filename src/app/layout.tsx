@@ -7,9 +7,26 @@ import Footer from "./core/Footer";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const title = "Sarthak Chitade";
+const description = "Sarthak Chitade, Senior Frontend Engineer in Pune. React, Next.js, Angular and TypeScript, micro-frontends, web performance and AI agents for engineering workflows.";
+
 export const metadata: Metadata = {
-  title: "Sarthak Chitade",
-  description: "Sarthak Chitade, Senior Frontend Engineer in Pune. React, Next.js, Angular and TypeScript, micro-frontends, web performance and AI agents for engineering workflows.",
+  metadataBase: new URL("https://www.sarthakchitade.in"),
+  title,
+  description,
+  openGraph: {
+    type: "profile",
+    url: "/",
+    title,
+    description,
+    images: [{ url: "/Profile_photo.jpg", alt: "Sarthak Chitade" }],
+  },
+  twitter: {
+    card: "summary",
+    title,
+    description,
+    images: ["/Profile_photo.jpg"],
+  },
 };
 
 export default function RootLayout({

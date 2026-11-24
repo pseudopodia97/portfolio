@@ -1,4 +1,5 @@
 import Container from "./Container";
+import Tag from "./Tag";
 
 const work = [
   {
@@ -45,7 +46,7 @@ const work = [
 
 const MyWork = () => {
   return (
-    <div className="bg-black">
+    <section id="work" className="bg-black">
       <Container>
         <h2 className="text-6xl text-gray-300 font-bold w-fit mb-4">What I <br />built at iluminr</h2>
         <p className="text-gray-300 mb-8">A selection of work from a crisis-management SaaS platform, built by a small team split between Sydney and India.</p>
@@ -54,16 +55,16 @@ const MyWork = () => {
             <div key={w.title} className="bg-neutral-900 border-t-4 border-yellow-400 p-6">
               <p className="text-gray-200 font-bold text-xl mb-3">{w.title}</p>
               <p className="text-gray-400 mb-4">{w.body}</p>
-              <div className="flex flex-wrap gap-4 gap-y-2">
+              <div className="flex flex-wrap gap-2">
                 {w.tags.map((t) => (
-                  <span key={t} className="text-white text-sm border-solid border-b-2 border-yellow-500">{t}</span>
+                  <Tag key={t}>{t}</Tag>
                 ))}
               </div>
             </div>
           ))}
         </div>
       </Container>
-    </div>
+    </section>
   );
 };
 

@@ -1,12 +1,12 @@
 'use client'
 import Image from "next/image";
 import Container from "./Container";
-import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 const EMAIL = "chitadesarthak@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/sarthakchitade";
-const ctaCaption = "block text-xs uppercase tracking-widest text-gray-500";
+const ROLES = ["DEVELOPER", "AI BUILDER", "DESIGNER"];
+const ctaCaption = "block text-xs uppercase tracking-widest text-gray-400";
 const ctaLabel = "text-white text-lg font-semibold group-hover:text-yellow-400 transition-colors";
 const ctaIconButton = "p-1 text-gray-400 hover:text-yellow-400 transition-colors focus-visible:outline-none focus-visible:text-yellow-400 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-yellow-400";
 const ctaReveal = "grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-out motion-reduce:transition-none";
@@ -19,6 +19,7 @@ const Banner = () => {
     const [copied, setCopied] = useState(false);
     const contactToggleRef = useRef<HTMLButtonElement>(null);
     const contactEmailRef = useRef<HTMLAnchorElement>(null);
+    const rolesRef = useRef<HTMLDivElement>(null);
 
     function toggleContact(open: boolean) {
         setContactOpen(open);
@@ -39,24 +40,19 @@ const Banner = () => {
         } catch {}
     }
 
+    // Cycle through the roles every 3s, unless the visitor prefers reduced motion.
     useEffect(() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        let index = 0;
         const intervalId = setInterval(() => {
-            scrollDiv();
+            const div = rolesRef.current;
+            if (!div) return;
+            index = (index + 1) % ROLES.length;
+            div.scrollTo({ top: index * div.offsetHeight, behavior: "smooth" });
         }, 3000);
         return () => clearInterval(intervalId);
     }, []);
 
-
-    function scrollDiv() {
-        let div = document.querySelector('.scroller-div') as HTMLElement;
-        if (div) {
-            div.scrollTo({top: div.scrollTop + div.offsetHeight, behavior: "smooth"});
-            
-            if (div.scrollTop > div.offsetHeight) {
-                div.scrollTo({top:0, behavior:"smooth"});
-            }
-        }
-    }
     return(
         <div className="bg-black min-h-screen">
             <Container styles="border-b-4 border-yellow-400">
@@ -64,7 +60,7 @@ const Banner = () => {
                     <div className="col-span-12 md:col-span-7 my-auto">
                         <h1 className="text-white text-5xl mb-6">Hey there, <br /><span className="text-yellow-400 font-bold break-keep">I&apos;m Sarthak</span></h1>
                         <div className="text-white">
-                           <p className="tracking-widest font-thin text-gray-200">Senior Frontend Engineer with 7+ years of building fast, accessible React, Next.js and Angular products, and the AI agents and quality guardrails that help teams ship them safely.</p>
+                           <p className="text-lg leading-relaxed text-gray-200">Senior Frontend Engineer with 7+ years of building fast, accessible React, Next.js and Angular products, and the AI agents and quality guardrails that help teams ship them safely.</p>
                         </div>
                         <div className="mt-8 mb-8 md:mb-0 flex flex-wrap min-[1100px]:flex-nowrap items-start gap-x-8 gap-y-5">
                             <a href="/Sarthak-Chitade-Resume.pdf" download className="group shrink-0 border-s-4 border-yellow-400 ps-4 py-1">
@@ -100,17 +96,18 @@ const Banner = () => {
                         </div>
                     </div>
                     <div className="col-span-12 md:col-span-5">
-                        <Image className="-mb-6 sm:-mb-8 md:float-end mx-auto sm:mx-0" src="/Profile_photo.jpg" alt="profile" width="320" height="320"/>
+                        <Image className="-mb-6 sm:-mb-8 md:float-end mx-auto sm:mx-0" src="/Profile_photo.jpg" alt="Sarthak Chitade" width="320" height="320" priority/>
                     </div>
                 </div>
             </Container>
             <Container>
-                <h2 className="text-gray-500 opacity-50 ms-1 text-4xl sm:text-6xl font-bold tracking-wider">I&apos;m a</h2>
-                <div className="relative">
-                    <div id="scroller-div" className="scroller-div h-32 sm:h-48 lg:h-64 overflow-y-scroll no-scrollbar">
-                            <h2 id="Developer" className="text-6xl sm:text-8xl lg:text-9xl h-32 sm:h-48 lg:h-64 text-gray-500 opacity-50 font-bold break-all">DEVELOPER</h2>                
-                            <h2 id="AIBuilder" className="text-6xl sm:text-8xl lg:text-9xl h-32 sm:h-48 lg:h-64 text-gray-500 opacity-50 font-bold break-all">AI BUILDER</h2>
-                            <h2 id="Designer" className="text-6xl sm:text-8xl lg:text-9xl h-32 sm:h-48 lg:h-64 text-gray-500 opacity-50 font-bold break-all">DESIGNER</h2>
+                <p className="sr-only">I&apos;m a developer, AI builder and designer.</p>
+                <p aria-hidden="true" className="text-gray-500 opacity-50 ms-1 text-4xl sm:text-6xl font-bold tracking-wider">I&apos;m a</p>
+                <div className="relative" aria-hidden="true">
+                    <div ref={rolesRef} className="h-32 sm:h-48 lg:h-64 overflow-hidden">
+                        {ROLES.map((role) => (
+                            <p key={role} className="text-6xl sm:text-8xl lg:text-9xl h-32 sm:h-48 lg:h-64 text-gray-500 opacity-50 font-bold break-all">{role}</p>
+                        ))}
                     </div>
                     <div className="h-32 sm:h-48 lg:h-64 absolute bottom-0 inset-x-0 bg-gradient-to-b from-transparent from-30% to-black"></div>
                 </div>
