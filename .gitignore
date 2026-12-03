@@ -128,3 +128,12 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# brainstorming mockups
+.superpowers/
+
+# local AI tooling (skills, agents, hooks)
+.agents/
+.claude/
+.codex/
+skills-lock.json
