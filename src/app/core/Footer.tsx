@@ -1,45 +1,71 @@
-'use client'
-import { useEffect, useState } from "react";
+"use client";
 
-const EMAIL = "chitadesarthak@gmail.com";
-const linkStyle = "text-yellow-400 border-b-2 border-yellow-400 hover:text-white hover:border-white transition-colors";
+import { useEffect, useState } from "react";
+import Chomper from "../shared/components/Chomper";
+import { ArrowUp, ArrowUpRight, Check, Copy, Download } from "../shared/components/Icons";
+import { EMAIL, LINKEDIN, RESUME } from "../shared/content";
+
+const ghost = "group inline-flex items-center gap-2 rounded-full border border-paper/30 px-6 py-3 font-bold transition-colors duration-200 hover:border-paper";
 
 const Footer = () => {
-    const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-    useEffect(() => {
-        if (!copied) return;
-        const timeoutId = setTimeout(() => setCopied(false), 2000);
-        return () => clearTimeout(timeoutId);
-    }, [copied]);
+  useEffect(() => {
+    if (!copied) return;
+    const timeoutId = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(timeoutId);
+  }, [copied]);
 
-    async function copyEmail() {
-        try {
-            await navigator.clipboard.writeText(EMAIL);
-            setCopied(true);
-        } catch {}
-    }
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+    } catch {}
+  }
 
-    return(
-        <footer id="contact" className="bg-black border-t-4 border-yellow-400">
-            <div className="px-4 sm:px-8 pt-16 pb-8 max-w-6xl mx-auto">
-                <h2 className="text-xs uppercase tracking-widest text-gray-400 mb-4">Let&apos;s work together</h2>
-                <a href={`mailto:${EMAIL}`} className="block w-fit text-[6vw] min-[1200px]:text-7xl leading-tight font-bold text-gray-300 hover:text-white transition-colors">
-                    chitadesarthak<span className="text-yellow-400">@</span>gmail.com
-                </a>
-                <div className="mt-8 flex flex-wrap items-baseline gap-x-10 gap-y-4">
-                    <p className="text-gray-400">Open to senior and lead frontend roles, in India or remote.</p>
-                    <button type="button" onClick={copyEmail} className={linkStyle}><span aria-live="polite">{copied ? "Copied ✓" : "Copy email"}</span></button>
-                    <a className={linkStyle} href="https://www.linkedin.com/in/sarthakchitade" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                    <a className={linkStyle} href="/Sarthak-Chitade-Resume.pdf" download>Resume ↓</a>
-                </div>
-                <div className="mt-16 pt-6 border-t border-neutral-800 flex flex-wrap justify-between items-center gap-4 text-sm text-gray-400">
-                    <p>© {new Date().getFullYear()} Sarthak Chitade</p>
-                    <a href="#" className="py-2 hover:text-yellow-400 transition-colors">Back to top ↑</a>
-                </div>
-            </div>
-        </footer>
-    )
-}
+  const [name, domain] = EMAIL.split("@");
+
+  return (
+    <footer id="contact" aria-labelledby="contact-title" className="mx-auto max-w-6xl px-5 pb-10 pt-24 sm:px-8 sm:pt-36">
+      {/* The last stretch of track. The chomper eats when the email is copied. */}
+      <div aria-hidden="true" className="flex items-center gap-3">
+        <Chomper chomping={copied} className="h-12 w-12 shrink-0 text-chomp sm:h-14 sm:w-14" />
+        <span className="h-3 flex-1 bg-[radial-gradient(circle_at_center,theme(colors.night.line)_3.5px,transparent_4px)] bg-[length:28px_12px] bg-repeat-round" />
+      </div>
+
+      <h2 id="contact-title" className="h2 mt-12 max-w-[17ch]">
+        What&apos;s slowing your team down?
+      </h2>
+      <p className="mt-5 max-w-measure text-dim">Open to senior and lead frontend roles, in India or remote.</p>
+
+      <a href={`mailto:${EMAIL}`} className="mt-10 block w-fit font-display text-[clamp(0.95rem,4.9vw,3.5rem)] font-bold leading-tight tracking-[-0.02em] transition-colors duration-200 hover:text-chomp">
+        {name}
+        <span className="text-chomp">@</span>
+        {domain}
+      </a>
+
+      <div className="mt-9 flex flex-wrap gap-3">
+        <button type="button" onClick={copyEmail} className="inline-flex items-center gap-2 rounded-full bg-chomp px-6 py-3 font-bold text-night transition-colors duration-200 hover:bg-paper">
+          <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
+          {copied ? <Check /> : <Copy />}
+        </button>
+        <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className={ghost}>
+          LinkedIn <ArrowUpRight className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          <span className="sr-only">(opens in a new tab)</span>
+        </a>
+        <a href={RESUME} download className={ghost}>
+          Resume <Download className="transition-transform duration-200 group-hover:translate-y-0.5" />
+        </a>
+      </div>
+
+      <div className="pellet-top mt-20 flex flex-wrap items-center justify-between gap-4 pt-8 text-sm text-dim">
+        <p>© {new Date().getFullYear()} Sarthak Chitade</p>
+        <a href="#top" className="group inline-flex items-center gap-1.5 py-2 transition-colors duration-200 hover:text-paper">
+          Back to the start <ArrowUp className="transition-transform duration-200 group-hover:-translate-y-0.5" />
+        </a>
+      </div>
+    </footer>
+  );
+};
 
 export default Footer;

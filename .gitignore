@@ -137,3 +137,6 @@ dist
 .claude/
 .codex/
 skills-lock.json
+
+# browser test captures
+.playwright-mcp/

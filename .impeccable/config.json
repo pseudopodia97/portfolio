@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".superpowers/brainstorm/96973-1796297740/content/rebrand-directions.html"
+        ],
+        "createdAt": "2026-12-03T12:48:00.992Z",
+        "reason": "builder decided: gitignored brainstorm mockup comparing three candidate directions, two of them rejected; it never ships and predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          ".superpowers/brainstorm/96973-1796297740/content/rebrand-directions.html"
+        ],
+        "createdAt": "2026-12-03T12:48:01.008Z",
+        "reason": "builder decided: gitignored brainstorm mockup comparing three candidate directions, two of them rejected; it never ships and predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          ".superpowers/brainstorm/96973-1796297740/content/rebrand-directions.html"
+        ],
+        "createdAt": "2026-12-03T12:48:01.019Z",
+        "reason": "builder decided: gitignored brainstorm mockup comparing three candidate directions, two of them rejected; it never ships and predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          ".superpowers/brainstorm/96973-1796297740/content/rebrand-directions.html"
+        ],
+        "createdAt": "2026-12-03T12:48:01.031Z",
+        "reason": "builder decided: gitignored brainstorm mockup comparing three candidate directions, two of them rejected; it never ships and predates DESIGN.md"
+      }
+    ]
+  }
+}
