@@ -1,0 +1,58 @@
+[
+  {
+    "name": "portfolio",
+    "description": null,
+    "url": "https://github.com/pseudopodia97/portfolio",
+    "language": "TypeScript",
+    "pushedAt": "2026-11-22T09:57:22Z",
+    "homepage": "https://portfolio-sarthak-chitades-projects.vercel.app"
+  },
+  {
+    "name": "Lesson3-NeoGCamp",
+    "description": null,
+    "url": "https://github.com/pseudopodia97/Lesson3-NeoGCamp",
+    "language": "HTML",
+    "pushedAt": "2022-06-08T17:59:47Z",
+    "homepage": null
+  },
+  {
+    "name": "Planage",
+    "description": null,
+    "url": "https://github.com/pseudopodia97/Planage",
+    "language": "HTML",
+    "pushedAt": "2021-12-26T17:01:06Z",
+    "homepage": null
+  },
+  {
+    "name": "Microservices",
+    "description": null,
+    "url": "https://github.com/pseudopodia97/Microservices",
+    "language": "JavaScript",
+    "pushedAt": "2021-12-20T03:02:59Z",
+    "homepage": null
+  },
+  {
+    "name": "Translator-app",
+    "description": null,
+    "url": "https://github.com/pseudopodia97/Translator-app",
+    "language": "JavaScript",
+    "pushedAt": "2021-09-26T07:44:37Z",
+    "homepage": null
+  },
+  {
+    "name": "Lesson2-NeoGCamp",
+    "description": null,
+    "url": "https://github.com/pseudopodia97/Lesson2-NeoGCamp",
+    "language": "HTML",
+    "pushedAt": "2021-09-19T10:33:25Z",
+    "homepage": null
+  },
+  {
+    "name": "nodeApi",
+    "description": null,
+    "url": "https://github.com/pseudopodia97/nodeApi",
+    "language": "JavaScript",
+    "pushedAt": "2020-10-02T19:15:34Z",
+    "homepage": null
+  }
+]

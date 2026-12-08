@@ -1,37 +1,241 @@
-@import "../../public/styles/common";
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :root {
+    --dim: theme("colors.paper.dim");
+    --pellet: theme("colors.night.line");
+    --eye: theme("colors.night.DEFAULT");
+  }
 
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    scrollbar-color: theme("colors.chomp.DEFAULT") theme("colors.night.DEFAULT");
+    -webkit-text-size-adjust: 100%;
+  }
 
-// :root {
-//   --foreground-rgb: 0, 0, 0;
-//   --background-start-rgb: 214, 219, 220;
-//   --background-end-rgb: 255, 255, 255;
-// }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 
-// @media (prefers-color-scheme: dark) {
-//   :root {
-//     --foreground-rgb: 255, 255, 255;
-//     --background-start-rgb: 0, 0, 0;
-//     --background-end-rgb: 0, 0, 0;
-//   }
-// }
+  body {
+    @apply relative bg-night font-sans text-paper antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
 
-// body {
-//   color: rgb(var(--foreground-rgb));
-//   background: linear-gradient(
-//       to bottom,
-//       transparent,
-//       rgb(var(--background-end-rgb))
-//     )
-//     rgb(var(--background-start-rgb));
-// }
+  ::selection {
+    background: theme("colors.chomp.DEFAULT");
+    color: theme("colors.night.DEFAULT");
+  }
 
-@layer utilities {
-  // .text-balance {
-  //   text-wrap: balance;
-  // }
+  :focus-visible {
+    outline: 3px solid theme("colors.chomp.DEFAULT");
+    outline-offset: 4px;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 0.08em;
+  }
+
+  [id] {
+    scroll-margin-top: 1.5rem;
+  }
+
+  // The yellow field flips every browser surface to night ink.
+  .on-chomp {
+    --dim: theme("colors.chomp.ink");
+    --pellet: theme("colors.chomp.shade");
+    --eye: theme("colors.chomp.DEFAULT");
+
+    ::selection {
+      background: theme("colors.night.DEFAULT");
+      color: theme("colors.chomp.DEFAULT");
+    }
+
+    :focus-visible {
+      outline-color: theme("colors.night.DEFAULT");
+    }
+  }
+}
+
+@layer components {
+  .text-dim {
+    color: var(--dim);
+  }
+
+  .h2 {
+    @apply font-display font-bold;
+    font-size: clamp(1.75rem, 4.4vw, 3.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .num {
+    @apply font-mono;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  // Links inside running text.
+  .link {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    transition: text-decoration-color 0.2s ease-out;
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  // The chomper: two half-discs that open and close around the centre.
+  .chomper {
+    .jaw {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .jaw-top {
+      transform: rotate(-26deg);
+    }
+    .jaw-bottom {
+      transform: rotate(26deg);
+    }
+    .chomper-eye {
+      fill: var(--eye);
+    }
+  }
+
+  .chomper[data-chomping="true"],
+  .chomp-on-hover:hover .chomper,
+  .chomp-on-hover:focus-visible .chomper {
+    .jaw-top {
+      animation: jaw-top 0.3s ease-in-out infinite;
+    }
+    .jaw-bottom {
+      animation: jaw-bottom 0.3s ease-in-out infinite;
+    }
+  }
+
+  // A vertical run: the pellet rail each story row hangs from.
+  .run-lead {
+    position: relative;
+    padding-top: 3rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 0;
+      height: 3rem;
+      width: 8px;
+      background: radial-gradient(circle at center, var(--pellet) 2.5px, transparent 3px) center top / 8px 20px repeat-y;
+    }
+
+    // A run that opens on the sketchbook row gets a pencil lead-in instead of pellets.
+    &:has(> li.sketched:first-child)::before {
+      display: none;
+    }
+  }
+
+  .run > li {
+    position: relative;
+    padding-left: 3.25rem;
+    padding-bottom: 3.75rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 0;
+      bottom: 0;
+      width: 8px;
+      background: radial-gradient(circle at center, var(--pellet) 2.5px, transparent 3px) center top / 8px 20px repeat-y;
+    }
+
+    &.sketched::before {
+      display: none;
+    }
+
+    &.compact {
+      padding-bottom: 2.5rem;
+    }
+
+    @screen lg {
+      padding-left: 4.5rem;
+      padding-bottom: 5rem;
+
+      &.compact {
+        padding-bottom: 3rem;
+      }
+    }
+  }
+
+  // A rule made of pellets, drawn along the top edge of whatever it is put on.
+  .pellet-top {
+    background: radial-gradient(circle at center, var(--pellet) 2.5px, transparent 3px) left top / 20px 8px;
+    // Fit a whole number of pellets across, so the row never ends on half a pellet.
+    background-repeat: round no-repeat;
+  }
+
+  // The portrait is black and white on black: it melts into the night ground with no visible frame.
+  .portrait {
+    mix-blend-mode: lighten;
+    mask-image: linear-gradient(to bottom, black 58%, transparent 97%), linear-gradient(to right, transparent, black 14%, black 86%, transparent);
+    mask-composite: intersect;
+    -webkit-mask-composite: source-in;
+  }
+
+  // The first stretch of the hero track draws itself like a pencil line.
+  .sketch-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: sketch-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes jaw-top {
+  0%,
+  100% {
+    transform: rotate(-30deg);
+  }
+  50% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes jaw-bottom {
+  0%,
+  100% {
+    transform: rotate(30deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes sketch-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chomper .jaw,
+  .sketch-line {
+    animation: none !important;
+  }
 }

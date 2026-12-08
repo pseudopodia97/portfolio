@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:00:00Z",
+  "title": "Design System: Sarthak Chitade",
+  "extensions": {
+    "colorMeta": {
+      "chomp": { "role": "primary", "displayName": "Chomper Yellow", "canonical": "#FFC531", "tonalRamp": ["#2E2200", "#4A3800", "#7A5C06", "#B98A12", "#E6A800", "#FFC531", "#FFDA7A", "#FFF1CC"] },
+      "chomp-shade": { "role": "primary", "displayName": "Yellow Shade", "canonical": "#B98A12", "tonalRamp": ["#2A1F03", "#4A3800", "#6E5209", "#93700E", "#B98A12", "#D2A63A", "#E5C678", "#F5E8C4"] },
+      "chomp-ink": { "role": "primary", "displayName": "Yellow Ink", "canonical": "#4A3800", "tonalRamp": ["#1F1700", "#332600", "#4A3800", "#6B5414", "#8E7634", "#B19C63", "#D2C49C", "#EEE8D6"] },
+      "spot-cyan": { "role": "secondary", "displayName": "IBM Cyan", "canonical": "#3FC1C9", "tonalRamp": ["#062629", "#0D4347", "#17666B", "#258C93", "#3FC1C9", "#74D4DA", "#A9E5E9", "#DDF5F7"] },
+      "spot-pink": { "role": "secondary", "displayName": "Gojoko Pink", "canonical": "#FF6FA8", "tonalRamp": ["#330A1B", "#5C1532", "#8C2550", "#C2407A", "#FF6FA8", "#FF98C1", "#FFC0D9", "#FFE6F0"] },
+      "spot-green": { "role": "secondary", "displayName": "iluminr Green", "canonical": "#4CC38A", "tonalRamp": ["#08281A", "#11452E", "#1D6846", "#2F9166", "#4CC38A", "#7FD6AC", "#B1E7CD", "#E1F6EC"] },
+      "night": { "role": "neutral", "displayName": "Night Ink", "canonical": "#0B0D12", "tonalRamp": ["#0B0D12", "#161A24", "#252B3A", "#3A4257", "#566078", "#7F889C", "#A9AFBC", "#E3E5EA"] },
+      "night-raised": { "role": "neutral", "displayName": "Night Raised", "canonical": "#161A24", "tonalRamp": ["#0B0D12", "#161A24", "#252B3A", "#3A4257", "#566078", "#7F889C", "#A9AFBC", "#E3E5EA"] },
+      "night-line": { "role": "neutral", "displayName": "Pellet Grey", "canonical": "#566078", "tonalRamp": ["#0B0D12", "#161A24", "#252B3A", "#3A4257", "#566078", "#7F889C", "#A9AFBC", "#E3E5EA"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#F2EFE6", "tonalRamp": ["#1C1B17", "#3A3832", "#5E5B52", "#858176", "#ADA99C", "#D0CCC0", "#F2EFE6", "#FAF8F3"] },
+      "paper-dim": { "role": "neutral", "displayName": "Paper Dim", "canonical": "#A9AFBC", "tonalRamp": ["#14171D", "#2A2F3A", "#454C5A", "#646C7C", "#868E9E", "#A9AFBC", "#CDD1D9", "#EEF0F3"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The lowercase name lockup only, with the chomper as the C. One per page." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings in sentence case, held under 20ch." },
+      "title": { "displayName": "Title", "purpose": "Row and article titles; 1.25rem below 640px. May take a stop's spot ink." },
+      "body": { "displayName": "Body", "purpose": "All running copy, held to 66ch. Bold for actions and measured values." },
+      "lead": { "displayName": "Lead", "purpose": "The hero thesis, held to 32ch; 1.25rem below 640px." },
+      "meta": { "displayName": "Meta", "purpose": "Role, place and date lines, measure labels, tags, small print. Uses the field's dim slot." },
+      "label": { "displayName": "Readout", "purpose": "Mono, tabular: the track's year ranges and the status-line drawing only." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "jaw-chomp", "value": "0.3s ease-in-out infinite, each jaw 30deg to 3deg (rest pose 26deg)", "purpose": "The chomper eating: while travelling, while the page scrolls a rail, on hover or focus of its link, and for 2s after the email is copied." },
+      { "name": "track-walk", "value": "1.15s per leg, cubic-bezier(0.5, 0, 0.2, 1), 900ms initial delay, 420ms rest per stop", "purpose": "The one-time walk along the career track on load." },
+      { "name": "track-goto", "value": "(0.4 + distance * 1.5)s, cubic-bezier(0.5, 0, 0.2, 1)", "purpose": "The chomper travelling to a chosen stop; distance is the 0 to 1 fraction of the path." },
+      { "name": "sketch-draw", "value": "0.9s cubic-bezier(0.22, 1, 0.36, 1) both, stroke-dashoffset 1 to 0", "purpose": "The pencil stretch of the hero track drawing itself once." },
+      { "name": "rail-spring", "value": "spring stiffness 160, damping 30, mass 0.5; scroll offset start 55% to end 55%", "purpose": "The eaten line and chomper following scroll down a run. Chomping stops 180ms after scroll stops." },
+      { "name": "state-colour", "value": "200ms (ease-out on link underlines)", "purpose": "Every hover and focus colour change, and the 2px icon nudge." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "Jaws and pencil line hold still, smooth scrolling is off, the track parks the chomper at the last stop with the trail drawn, rails follow scroll with no spring. Framer Motion runs through LazyMotion with reducedMotion set to user." }
+    ],
+    "breakpoints": [
+      { "name": "min-380", "value": "380px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Chomper",
+      "kind": "custom",
+      "description": "The brand mark: two half-discs and one eye. Chomps on hover here; in the build it chomps only while eating.",
+      "html": "<a class=\"ds-chomper-wrap\" href=\"#\" aria-label=\"Chomper\"><svg class=\"ds-chomper\" viewBox=\"-50 -50 100 100\" aria-hidden=\"true\"><g class=\"ds-jaw ds-jaw-top\"><circle r=\"50\" fill=\"none\"/><path d=\"M-50 0A50 50 0 0 1 50 0Z\" fill=\"currentColor\"/><circle class=\"ds-chomper-eye\" cx=\"4\" cy=\"-27\" r=\"6.5\"/></g><g class=\"ds-jaw ds-jaw-bottom\"><circle r=\"50\" fill=\"none\"/><path d=\"M-50 0A50 50 0 0 0 50 0Z\" fill=\"currentColor\"/></g></svg></a>",
+      "css": ".ds-chomper-wrap { display: inline-block; padding: 16px; border-radius: 9999px; background: #0B0D12; color: #FFC531; } .ds-chomper-wrap:focus-visible { outline: 3px solid #FFC531; outline-offset: 4px; } .ds-chomper { display: block; width: 72px; height: 72px; } .ds-jaw { transform-box: fill-box; transform-origin: center; } .ds-jaw-top { transform: rotate(-26deg); } .ds-jaw-bottom { transform: rotate(26deg); } .ds-chomper-eye { fill: #0B0D12; } .ds-chomper-wrap:hover .ds-jaw-top, .ds-chomper-wrap:focus-visible .ds-jaw-top { animation: ds-jaw-top 0.3s ease-in-out infinite; } .ds-chomper-wrap:hover .ds-jaw-bottom, .ds-chomper-wrap:focus-visible .ds-jaw-bottom { animation: ds-jaw-bottom 0.3s ease-in-out infinite; } @keyframes ds-jaw-top { 0%, 100% { transform: rotate(-30deg); } 50% { transform: rotate(-3deg); } } @keyframes ds-jaw-bottom { 0%, 100% { transform: rotate(30deg); } 50% { transform: rotate(3deg); } } @media (prefers-reduced-motion: reduce) { .ds-jaw { animation: none !important; } }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action in a group: yellow pill, night text, icon after the label.",
+      "html": "<div class=\"ds-btn-stage\"><a class=\"ds-btn-primary\" href=\"#\">Download resume <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v11M7 11l5 5 5-5M5 20h14\"/></svg></a></div>",
+      "css": ".ds-btn-stage { background: #0B0D12; padding: 24px; } .ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 9999px; background: #FFC531; color: #0B0D12; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 1.0625rem; font-weight: 700; line-height: 1.6; text-decoration: none; transition: background-color 0.2s; } .ds-btn-primary svg { width: 1.05em; height: 1.05em; flex-shrink: 0; transition: transform 0.2s; } .ds-btn-primary:hover { background: #F2EFE6; } .ds-btn-primary:hover svg { transform: translateY(2px); } .ds-btn-primary:focus-visible { outline: 3px solid #FFC531; outline-offset: 4px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary actions: transparent pill with a 30% paper border that goes solid on hover.",
+      "html": "<div class=\"ds-btn-stage-ghost\"><a class=\"ds-btn-ghost\" href=\"#\">Get in touch <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M6 13l6 6 6-6\"/></svg></a></div>",
+      "css": ".ds-btn-stage-ghost { background: #0B0D12; padding: 24px; } .ds-btn-ghost { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 9999px; border: 1px solid rgba(242, 239, 230, 0.3); color: #F2EFE6; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 1.0625rem; font-weight: 700; line-height: 1.6; text-decoration: none; transition: border-color 0.2s; } .ds-btn-ghost svg { width: 1.05em; height: 1.05em; flex-shrink: 0; transition: transform 0.2s; } .ds-btn-ghost:hover { border-color: #F2EFE6; } .ds-btn-ghost:hover svg { transform: translateY(2px); } .ds-btn-ghost:focus-visible { outline: 3px solid #FFC531; outline-offset: 4px; }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "A static pill for a tool or skill. Its border is mixed from the text colour, so it works on night and on yellow.",
+      "html": "<div class=\"ds-tag-stage\"><div class=\"ds-tag-row\"><span class=\"ds-tag\">React</span><span class=\"ds-tag\">Next.js</span><span class=\"ds-tag\">Angular</span></div><div class=\"ds-tag-row ds-tag-row-chomp\"><span class=\"ds-tag\">Playwright</span><span class=\"ds-tag\">GitLab CI</span></div></div>",
+      "css": ".ds-tag-stage { font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; } .ds-tag-row { display: flex; flex-wrap: wrap; gap: 8px; padding: 20px 24px; background: #0B0D12; color: #F2EFE6; } .ds-tag-row-chomp { background: #FFC531; color: #0B0D12; } .ds-tag { display: inline-block; padding: 4px 12px; border-radius: 9999px; border: 1px solid color-mix(in srgb, currentColor 28%, transparent); font-size: 0.875rem; line-height: 1.375; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "The header bar: eyeless chomper as the home link, anchor links with a yellow underline on hover.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-home\" href=\"#\" aria-label=\"Back to the top\"><svg viewBox=\"-50 -50 100 100\" aria-hidden=\"true\"><path d=\"M-50 0A50 50 0 0 1 50 0Z\" fill=\"currentColor\" transform=\"rotate(-26)\"/><path d=\"M-50 0A50 50 0 0 0 50 0Z\" fill=\"currentColor\" transform=\"rotate(26)\"/></svg></a><nav aria-label=\"Main\"><a class=\"ds-nav-link\" href=\"#\">Story</a><a class=\"ds-nav-link\" href=\"#\">Work</a><a class=\"ds-nav-link\" href=\"#\">Toolkit</a><a class=\"ds-nav-link\" href=\"#\">Contact</a></nav></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 20px; background: #0B0D12; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; } .ds-nav-home { display: block; padding: 8px; margin: -8px; border-radius: 9999px; color: #FFC531; } .ds-nav-home svg { display: block; width: 28px; height: 28px; } .ds-nav nav { display: flex; gap: 32px; } .ds-nav-link { display: inline-block; padding: 12px 0; color: #F2EFE6; font-size: 0.95rem; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 8px; transition: text-decoration-color 0.2s; } .ds-nav-link:hover { text-decoration-color: #FFC531; } .ds-nav-link:focus-visible, .ds-nav-home:focus-visible { outline: 3px solid #FFC531; outline-offset: 4px; }"
+    },
+    {
+      "name": "Stop Pill",
+      "kind": "chip",
+      "refersTo": "stop-pill",
+      "description": "A career stop on the track: a knocked-out dot and a label pill that fills with the stop's ink when selected.",
+      "html": "<div class=\"ds-stop-stage\"><button class=\"ds-stop\" type=\"button\" aria-pressed=\"true\" style=\"--ds-ink:#3FC1C9\"><span class=\"ds-stop-dot\"></span><span class=\"ds-stop-pill\"><span class=\"ds-stop-name\">IBM</span><span class=\"ds-stop-when\">2019–2022</span></span></button><button class=\"ds-stop\" type=\"button\" aria-pressed=\"false\" style=\"--ds-ink:#FF6FA8\"><span class=\"ds-stop-dot\"></span><span class=\"ds-stop-pill\"><span class=\"ds-stop-name\">Gojoko</span><span class=\"ds-stop-when\">2022–2024</span></span></button></div>",
+      "css": ".ds-stop-stage { display: flex; gap: 40px; padding: 28px 24px; background: radial-gradient(circle at center, #566078 2.5px, transparent 3px) left 37px / 20px 8px repeat-x #0B0D12; } .ds-stop { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 9999px; color: #F2EFE6; } .ds-stop-dot { width: 18px; height: 18px; border-radius: 9999px; background: var(--ds-ink); box-shadow: 0 0 0 4px #0B0D12; } .ds-stop-pill { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; padding: 4px 12px; border-radius: 9999px; border: 1px solid rgba(242, 239, 230, 0.3); transition: background-color 0.2s, border-color 0.2s, color 0.2s; } .ds-stop-name { font-family: Unbounded, system-ui, sans-serif; font-size: 0.875rem; font-weight: 700; } .ds-stop-when { font-family: 'Martian Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #A9AFBC; } .ds-stop:hover .ds-stop-pill { border-color: #F2EFE6; } .ds-stop[aria-pressed=\"true\"] .ds-stop-pill { background: var(--ds-ink); border-color: transparent; color: #0B0D12; } .ds-stop[aria-pressed=\"true\"] .ds-stop-when { color: inherit; } .ds-stop:focus-visible { outline: 3px solid #FFC531; outline-offset: 4px; }"
+    },
+    {
+      "name": "Run Row",
+      "kind": "custom",
+      "description": "A story row hung from the pellet rail, on the yellow field: ordinal disc, title, body and a before/after measure.",
+      "html": "<ol class=\"ds-run\"><li class=\"ds-run-row\"><span class=\"ds-run-ordinal\" aria-hidden=\"true\">4</span><h3 class=\"ds-run-title\">Then testing was the bottleneck</h3><p class=\"ds-run-body\">An end-to-end pipeline that runs in a real browser against real dev APIs.</p><dl class=\"ds-run-measure\"><dt>Post-release run</dt><dd>2 hours <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg> 20 minutes</dd></dl></li></ol>",
+      "css": ".ds-run { list-style: none; margin: 0; padding: 24px; background: #FFC531; color: #0B0D12; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.6; } .ds-run-row { position: relative; padding-left: 3.25rem; padding-bottom: 2rem; } .ds-run-row::before { content: ''; position: absolute; left: 14px; top: 0; bottom: 0; width: 8px; background: radial-gradient(circle at center, #B98A12 2.5px, transparent 3px) center top / 8px 20px repeat-y; } .ds-run-ordinal { position: absolute; left: 0; top: -3px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9999px; background: #0B0D12; color: #FFC531; font-family: Unbounded, system-ui, sans-serif; font-size: 0.875rem; font-weight: 700; } .ds-run-title { margin: 0; font-family: Unbounded, system-ui, sans-serif; font-size: 1.25rem; font-weight: 700; line-height: 1.2; text-wrap: balance; } .ds-run-body { margin: 16px 0 0; max-width: 66ch; } .ds-run-measure { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 16px 0 0; } .ds-run-measure dt { font-size: 0.875rem; color: #4A3800; } .ds-run-measure dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-run-measure svg { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -0.15em; margin: 0 6px; }"
+    },
+    {
+      "name": "Status-Line Drawing",
+      "kind": "custom",
+      "refersTo": "status-line",
+      "description": "An illustration of the Claude Code status line: the only raised surface and one of two places mono appears.",
+      "html": "<div class=\"ds-status-stage\"><div class=\"ds-status\" role=\"img\" aria-label=\"Drawing of the status line\"><svg viewBox=\"-50 -50 100 100\" aria-hidden=\"true\"><path d=\"M-50 0A50 50 0 0 1 50 0Z\" fill=\"currentColor\" transform=\"rotate(-26)\"/><circle cx=\"4\" cy=\"-27\" r=\"6.5\" fill=\"#0B0D12\" transform=\"rotate(-26)\"/><path d=\"M-50 0A50 50 0 0 0 50 0Z\" fill=\"currentColor\" transform=\"rotate(26)\"/></svg><span class=\"ds-status-pellet\"></span><span class=\"ds-status-pellet\"></span><span class=\"ds-status-pellet\"></span><span class=\"ds-status-pellet\"></span><span class=\"ds-status-green\">context</span><span class=\"ds-status-cyan\">git</span><span>time</span><span class=\"ds-status-pink\">cost</span></div></div>",
+      "css": ".ds-status-stage { background: #0B0D12; padding: 24px; } .ds-status { display: flex; align-items: center; gap: 7px; width: fit-content; max-width: 100%; overflow: hidden; white-space: nowrap; padding: 12px 20px; border-radius: 9999px; background: #161A24; color: #A9AFBC; font-family: 'Martian Mono', ui-monospace, monospace; font-size: 0.75rem; } .ds-status svg { width: 20px; height: 20px; flex-shrink: 0; color: #FFC531; } .ds-status-pellet { width: 5px; height: 5px; flex-shrink: 0; border-radius: 9999px; background: #FFC531; } .ds-status-pellet + span:not(.ds-status-pellet) { margin-left: 9px; } .ds-status span:not(.ds-status-pellet) + span { margin-left: 9px; } .ds-status-green { color: #4CC38A; } .ds-status-cyan { color: #3FC1C9; } .ds-status-pink { color: #FF6FA8; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Cabinet Side-Art",
+    "overview": "This is arcade cabinet art, printed flat. A night-ink ground, screen-print white type, and one yellow that belongs to a character: the chomper, two half-discs and one eye, the owner's own mark taken from the context meter in his Claude Code status line. It is not Pac-Man, and the system carries no ghosts, no maze and no borrowed artwork. The chomper is the brand mark everywhere it appears: the header home link, the favicon, the C of the name lockup, the thing that walks the career track, and the thing that follows the reader down each story rail.\n\nThe page is one track. It starts as a pencil line (the sketchbook years), turns into pellets at the first job, and the chomper eats along it, leaving a solid trail. Colour works like spot inks on a poster: flat fields, never gradients; one yellow that owns a whole region (the iluminr field, where every surface flips to night ink on yellow), and one spot ink per career stop. The form language is discs, pills, pellet rows and wide arcs. There are no boxes, no cards and no shadows; sections that change colour meet on an arc, never on a straight edge.\n\nDensity is calm. One bold moment (the name, the chomper, the walk) and then long, readable rows hung from a rail, with body copy held to 66 characters.",
+    "keyCharacteristics": [
+      "Dark by commitment: night ground, warm paper type, `color-scheme: dark`.",
+      "One yellow, used as a field, a trail, the primary action and the focus signal; never as decoration.",
+      "Spot inks carry meaning (one per career stop); they are not a general accent set.",
+      "Round-only geometry: discs, pills, pellets, arcs. Nothing has a corner.",
+      "Flat: zero shadows, zero gradients as surface, zero blur.",
+      "Motion is the chomper eating; everything else only changes colour."
+    ],
+    "rules": [
+      { "name": "The Field Flip Rule", "body": "Dim text, pellets and the chomper's eye are not fixed colours; they are three slots (`--dim`, `--pellet`, `--eye`) that a field sets. On night they resolve to Paper Dim, Pellet Grey and Night Ink. On the yellow field (`.on-chomp`) they resolve to Yellow Ink, Yellow Shade and Chomper Yellow, and the focus ring and selection invert to night. A new coloured field defines those three slots; components never hard-code them.", "section": "colors" },
+      { "name": "The One Yellow Rule", "body": "Yellow belongs to the chomper. It appears as the chomper and what it has eaten, the single primary action in a group, a field that owns a whole region, and the small signals of attention (focus ring, selection, the header link's hover underline, the email lockup's `@` and hover). It is never a heading colour, a body text colour or a decorative border.", "section": "colors" },
+      { "name": "The One Stop, One Ink Rule", "body": "A spot ink names a career stop and appears only where that stop appears. Do not borrow cyan, pink or green for emphasis, status or categories.", "section": "colors" },
+      { "name": "The Readout Rule", "body": "Mono is an instrument readout, not a voice. It appears on the track's year ranges and inside the status-line drawing, and nowhere else. Measures in prose are bold body type with tabular figures.", "section": "typography" },
+      { "name": "The One Lowercase Rule", "body": "Only the name lockup is set lowercase, because the chomper is its first letter. Everything else is sentence case. Nothing is uppercase and nothing is letter-spaced wide.", "section": "typography" },
+      { "name": "The Knockout Rule", "body": "When one mark crosses another, separate them with a ring of the ground colour (4px), never with a shadow or an outline in a third colour.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do treat the chomper as the brand mark: two half-discs, one eye, the owner's original character. Use the eyeless form when it stands in for a letter or a logo.",
+      "Do give dim text, pellets and the eye through the field slots (`--dim`, `--pellet`, `--eye`) so any component survives the flip from night to yellow.",
+      "Do keep every shape round: full pills for anything pressable or chip-like, discs for markers, arcs where two grounds meet.",
+      "Do divide with space first and a pellet rule second.",
+      "Do hold running copy to 66ch and section headings to under 20ch.",
+      "Do show a measure as before and after when both are known, in bold tabular body type.",
+      "Do give every moving thing a still equivalent under `prefers-reduced-motion`: the chomper parked at the end of the track, the trail fully drawn, the rail following scroll without a spring.",
+      "Do keep hover and focus changes to colour over 200ms, plus the 2px icon nudge. The chomper is the only thing that travels.",
+      "Do keep the 3px focus outline at a 4px offset on every focusable element, yellow on night and night on yellow."
+    ],
+    "donts": [
+      "Don't draw Pac-Man. No ghosts, no maze walls, no cherries, no borrowed artwork, no arcade typefaces or pixel fonts.",
+      "Don't add boxes, cards or panels. Content hangs from a rail or sits in the column; it is never wrapped in a bordered or filled rectangle.",
+      "Don't add shadows, glows, blurs or gradient-filled surfaces. Separation is a knockout ring or a change of ground.",
+      "Don't let two grounds meet on a straight edge.",
+      "Don't use yellow as a heading, body text or decorative border colour (see the One Yellow Rule), and don't use a spot ink for anything but its career stop.",
+      "Don't use mono outside the track's year readouts and the status-line drawing.",
+      "Don't set type in uppercase or wide tracking, and don't set anything lowercase except the name lockup.",
+      "Don't use hairline rules; a line is pellets, a solid eaten trail, or the pencil stroke, and each of those means something.",
+      "Don't loop the chomper's jaws when nothing is being eaten."
+    ]
+  }
+}

@@ -1,19 +1,17 @@
-import Banner from "./shared/components/Banner";
-import AboutMe from "./shared/components/AboutMe";
-import MyExperience from "./shared/components/MyExperience";
-import WhatIDo from "./shared/components/WhatIDo";
-import MyWork from "./shared/components/Mywork";
-import Impact from "./shared/components/Impact";
+import Hero from "./shared/components/Hero";
+import Story from "./shared/components/Story";
+import Iluminr from "./shared/components/Iluminr";
+import SideQuests from "./shared/components/SideQuests";
+import Toolkit from "./shared/components/Toolkit";
 
 export default function Home() {
   return (
     <>
-      <Banner/>
-      <Impact/>
-      <MyExperience/>
-      <MyWork/>
-      <AboutMe/>
-      <WhatIDo/>
+      <Hero />
+      <Story />
+      <Iluminr />
+      <SideQuests />
+      <Toolkit />
     </>
   );
 }
