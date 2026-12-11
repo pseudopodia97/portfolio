@@ -1,6 +1,6 @@
 export const EMAIL = "chitadesarthak@gmail.com";
 export const LINKEDIN = "https://www.linkedin.com/in/sarthakchitade";
-export const RESUME = "/Sarthak-Chitade-Resume.pdf";
+export const RESUME = "/resume"; // redirects to the Drive file, see next.config.mjs
 export const GITHUB_USER = "pseudopodia97";
 export const GITHUB = `https://github.com/${GITHUB_USER}`;
 
