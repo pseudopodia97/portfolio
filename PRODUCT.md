@@ -30,8 +30,8 @@ a list of tools is not.
 ## Operating Context
 
 - Two pages: the story (`/`) and all side projects (`/projects`). Next.js 14 app router, Tailwind,
-  TypeScript, static output on Vercel. `/projects` reads his public GitHub repositories at build time
-  and refreshes at most once a day, with a saved snapshot as the fallback.
+  TypeScript, static output on Vercel. `/projects` lists only his current projects; older GitHub
+  repositories are deliberately not shown.
 - Linked from his resume PDF, LinkedIn and email signature. The resume itself is served at `/resume`,
   which redirects to a file in Google Drive; the old `/Sarthak-Chitade-Resume.pdf` path redirects there too.
 - A separate branch (`redesign/portfolio-book`) holds a draft plan for per-project chapter pages and a
@@ -92,12 +92,11 @@ Career, in his words (2026-12-03):
   token handling, auth hardening).
 - Numbers already public on his site: 7+ years; 50,000+ users across AU, US and EU; initial bundle
   19.5 MB to 8.3 MB (57% smaller) with per-chunk CI budgets.
-- Side projects: the Claude Code status line (`~/.claude/statusline.py`, not yet published) and
-  Convrt (convrt.in), a production CRM on React and Supabase.
-- Public GitHub (github.com/pseudopodia97), as of 2026-12-05: this portfolio, plus six repositories
-  last updated between 2020 and 2022 (two neoG Camp lessons, Planage, Translator-app, Microservices,
-  nodeApi). None has a description on GitHub; only Microservices has a README that says what it is
-  ("a practice project to understand and play with microservices").
+- Side projects: Powerups (github.com/pseudopodia97/powerups), Claude Code skills; the Claude Code
+  status line (github.com/pseudopodia97/claude-chomper); and Convrt (convrt.in), a production CRM on
+  React and Supabase.
+- Public GitHub (github.com/pseudopodia97), as of 2026-12-13: this portfolio, powerups and
+  claude-chomper. The older unfinished repositories are being deleted and are not shown on the site.
 - Assets: `public/Profile_photo.jpg`, the resume PDF, tool logos in `public/`.
 - **Absent, and not to be fabricated:** testimonials, client logos, product screenshots, awards,
   open-source star counts, any metric not listed above.

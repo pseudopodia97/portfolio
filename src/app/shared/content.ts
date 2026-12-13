@@ -155,11 +155,3 @@ export const toolkit: { label: string; items: string[] }[] = [
   { label: "Quality", items: ["Playwright", "Jest", "TDD", "Qase", "CI quality gates", "Grafana Faro", "Lighthouse"] },
   { label: "Delivery", items: ["AWS (S3, CloudFront, CDK)", "GitLab CI", "GitHub Actions", "Unleash", "Node.js", "Nest.js"] },
 ];
-
-/** Notes for public repositories that have no description on GitHub. Each one is taken from the repository's own README. */
-export const repoNotes: Record<string, string> = {
-  Microservices: "A practice project to understand microservices: posts, comments, moderation and query services around an event bus.",
-};
-
-/** Repositories already shown as a current project, so they are not listed twice. */
-export const repoShownAbove = ["portfolio", "powerups", "claude-chomper"];
