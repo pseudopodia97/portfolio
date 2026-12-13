@@ -1,7 +1,7 @@
 import Link from "next/link";
 import StatusLine from "./StatusLine";
 import { ArrowRight, ArrowUpRight } from "./Icons";
-import { SHOW_PROJECTS_PAGE } from "../content";
+import { GITHUB, SHOW_PROJECTS_PAGE } from "../content";
 
 const SideQuests = () => (
   <section id="side" aria-labelledby="side-title" className="mx-auto max-w-6xl px-5 pt-20 sm:px-8 sm:pt-28">
@@ -18,6 +18,10 @@ const SideQuests = () => (
         <div className="mt-6">
           <StatusLine />
         </div>
+        <a href={`${GITHUB}/claude-chomper`} target="_blank" rel="noopener noreferrer" className="link group mt-5 inline-flex items-center gap-1.5 py-1 font-bold">
+          View the source on GitHub <ArrowUpRight className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          <span className="sr-only">(opens in a new tab)</span>
+        </a>
       </article>
 
       <article>

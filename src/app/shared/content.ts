@@ -5,11 +5,10 @@ export const GITHUB_USER = "pseudopodia97";
 export const GITHUB = `https://github.com/${GITHUB_USER}`;
 
 /**
- * The projects page (/projects) is built but unlisted until there are stronger projects on GitHub.
- * Set this to true to show the "See all projects" button under Side quests, add the page to the
- * sitemap and let search engines index it.
+ * Shows the projects page (/projects): the "See all projects" button under Side quests, the sitemap
+ * entry and search indexing. Set it to false to unlist the page again.
  */
-export const SHOW_PROJECTS_PAGE = false;
+export const SHOW_PROJECTS_PAGE = true;
 
 export type Tone = "paper" | "cyan" | "pink" | "green";
 
@@ -163,4 +162,4 @@ export const repoNotes: Record<string, string> = {
 };
 
 /** Repositories already shown as a current project, so they are not listed twice. */
-export const repoShownAbove = ["portfolio"];
+export const repoShownAbove = ["portfolio", "powerups", "claude-chomper"];
