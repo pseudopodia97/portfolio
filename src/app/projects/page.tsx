@@ -97,7 +97,10 @@ export default async function Projects() {
               <div className="pt-2">
                 <StatusLine dense />
               </div>
-              <p className="text-sm text-dim">The source isn&apos;t public yet.</p>
+              <a href={`${GITHUB}/claude-chomper`} target="_blank" rel="noopener noreferrer" className={rowLink}>
+                View the source on GitHub <ArrowUpRight className={nudge} />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
             </RunRow>
 
             <RunRow id="convrt" title="Convrt" meta="React · Supabase · LLM-drafted replies" marker={<Dot />}>

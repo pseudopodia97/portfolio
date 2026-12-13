@@ -162,4 +162,4 @@ export const repoNotes: Record<string, string> = {
 };
 
 /** Repositories already shown as a current project, so they are not listed twice. */
-export const repoShownAbove = ["portfolio", "powerups"];
+export const repoShownAbove = ["portfolio", "powerups", "claude-chomper"];
