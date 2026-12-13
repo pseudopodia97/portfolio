@@ -32,7 +32,8 @@ a list of tools is not.
 - Two pages: the story (`/`) and all side projects (`/projects`). Next.js 14 app router, Tailwind,
   TypeScript, static output on Vercel. `/projects` reads his public GitHub repositories at build time
   and refreshes at most once a day, with a saved snapshot as the fallback.
-- Linked from his resume PDF (`/Sarthak-Chitade-Resume.pdf`), LinkedIn and email signature.
+- Linked from his resume PDF, LinkedIn and email signature. The resume itself is served at `/resume`,
+  which redirects to a file in Google Drive; the old `/Sarthak-Chitade-Resume.pdf` path redirects there too.
 - A separate branch (`redesign/portfolio-book`) holds a draft plan for per-project chapter pages and a
   writing section; this record applies to both.
 
