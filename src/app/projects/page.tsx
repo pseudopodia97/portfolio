@@ -9,7 +9,7 @@ import { GITHUB, SHOW_PROJECTS_PAGE, repoNotes, repoShownAbove } from "../shared
 import { getRepos } from "../shared/github";
 
 const title = "Projects | Sarthak Chitade";
-const description = "Side projects by Sarthak Chitade: a Claude Code status line, the Convrt CRM, this site, and his public repositories on GitHub.";
+const description = "Side projects by Sarthak Chitade: Powerups (Claude Code skills), a Claude Code status line, the Convrt CRM, this site, and his public repositories on GitHub.";
 
 export const metadata: Metadata = {
   title,
@@ -27,8 +27,8 @@ const nudge = "transition-transform duration-200 group-hover:-translate-y-0.5 gr
 
 const Dot = () => <span className="block h-4 w-4 rounded-full bg-paper ring-4 ring-night" />;
 
-/** The three projects Sarthak still works on. Everything else on the page comes from GitHub. */
-const CURRENT = 3;
+/** The four projects Sarthak still works on. Everything else on the page comes from GitHub. */
+const CURRENT = 4;
 
 export default async function Projects() {
   const repos = await getRepos();
@@ -36,6 +36,7 @@ export default async function Projects() {
   const repoId = (name: string) => `repo-${name.toLowerCase()}`;
   // One pellet per project, in page order. Each pellet jumps to its row.
   const pellets = [
+    { id: "powerups", name: "Powerups" },
     { id: "status-line", name: "A status line that eats its context" },
     { id: "convrt", name: "Convrt" },
     { id: "this-site", name: "This site" },
@@ -77,6 +78,17 @@ export default async function Projects() {
 
         <div className="mt-12 sm:mt-16">
           <Run tone="night" lead label="Current projects">
+            <RunRow id="powerups" title="Powerups" meta="Claude Code skills · Node.js" marker={<Dot />}>
+              <p>
+                Claude Code skills that learn the codebase before they act. The first is a code review: it profiles the project, works out what the change is for, follows the feature through the app, and pins each finding to the step where it happens, with the fix and whether the problem was seen running or only read in the code. It can post the review to GitHub or GitLab.
+              </p>
+              <p>Next is a bug investigator that reproduces a bug in a real browser, traces it to the root cause and proposes a tested fix.</p>
+              <a href={`${GITHUB}/powerups`} target="_blank" rel="noopener noreferrer" className={rowLink}>
+                View the source on GitHub <ArrowUpRight className={nudge} />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </RunRow>
+
             <RunRow id="status-line" title="A status line that eats its context" meta="Python · for Claude Code" marker={<Dot />}>
               <p>
                 A status line for Claude Code, written in Python. A chomper eats along a row of pellets as the session&apos;s context fills up, next to readouts for git, time and cost, and a meter for how fast the session is burning through its context.
