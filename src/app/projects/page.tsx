@@ -5,11 +5,10 @@ import Run from "../shared/components/Run";
 import RunRow from "../shared/components/RunRow";
 import StatusLine from "../shared/components/StatusLine";
 import { ArrowLeft, ArrowUpRight } from "../shared/components/Icons";
-import { GITHUB, SHOW_PROJECTS_PAGE, repoNotes, repoShownAbove } from "../shared/content";
-import { getRepos } from "../shared/github";
+import { GITHUB, SHOW_PROJECTS_PAGE } from "../shared/content";
 
 const title = "Projects | Sarthak Chitade";
-const description = "Side projects by Sarthak Chitade: Powerups (Claude Code skills), a Claude Code status line, the Convrt CRM, this site, and his public repositories on GitHub.";
+const description = "Side projects by Sarthak Chitade: Powerups (Claude Code skills), a Claude Code status line, the Convrt CRM and this site.";
 
 export const metadata: Metadata = {
   title,
@@ -27,21 +26,15 @@ const nudge = "transition-transform duration-200 group-hover:-translate-y-0.5 gr
 
 const Dot = () => <span className="block h-4 w-4 rounded-full bg-paper ring-4 ring-night" />;
 
-/** The four projects Sarthak still works on. Everything else on the page comes from GitHub. */
-const CURRENT = 4;
+// One pellet per project, in page order. Each pellet jumps to its row.
+const pellets = [
+  { id: "powerups", name: "Powerups" },
+  { id: "status-line", name: "A status line that eats its context" },
+  { id: "convrt", name: "Convrt" },
+  { id: "this-site", name: "This site" },
+];
 
-export default async function Projects() {
-  const repos = await getRepos();
-  const earlier = repos.filter((repo) => !repoShownAbove.includes(repo.name));
-  const repoId = (name: string) => `repo-${name.toLowerCase()}`;
-  // One pellet per project, in page order. Each pellet jumps to its row.
-  const pellets = [
-    { id: "powerups", name: "Powerups" },
-    { id: "status-line", name: "A status line that eats its context" },
-    { id: "convrt", name: "Convrt" },
-    { id: "this-site", name: "This site" },
-    ...earlier.map((repo) => ({ id: repoId(repo.name), name: repo.name })),
-  ];
+export default function Projects() {
 
   return (
     <>
@@ -50,8 +43,7 @@ export default async function Projects() {
           Everything I&apos;ve built on the side.
         </h1>
         <p className="mt-6 max-w-measure text-lg leading-relaxed">
-          Things I&apos;ve made outside my day job: {CURRENT} I still work on
-          {earlier.length > 0 && <>, and {earlier.length} older repositories listed straight from my public GitHub</>}.
+          Things I&apos;ve made outside my day job, all of which I still work on.
         </p>
 
         {/* One pellet for every project on the page. Each one jumps to its project. */}
@@ -125,37 +117,6 @@ export default async function Projects() {
           </Run>
         </div>
       </section>
-
-      {earlier.length > 0 && (
-        <section aria-labelledby="earlier-title" className="mx-auto max-w-6xl px-5 pt-12 sm:px-8 sm:pt-16">
-          <h2 id="earlier-title" className="h2">
-            Earlier, on GitHub
-          </h2>
-          <p className="mt-5 max-w-measure text-dim">
-            Older public repositories, most recently updated first. This list is read from my GitHub profile, so new repositories appear here on their own.
-          </p>
-
-          <div className="mt-12 sm:mt-16">
-            <Run tone="night" lead label="Earlier repositories on GitHub">
-              {earlier.map((repo) => {
-                const note = repo.description ?? repoNotes[repo.name];
-                const meta = [repo.language, `last updated ${new Date(repo.pushedAt).getUTCFullYear()}`].filter(Boolean).join(" · ");
-                return (
-                  <RunRow key={repo.name} id={repoId(repo.name)} compact title={repo.name} meta={meta} marker={<Dot />}>
-                    {note && <p>{note}</p>}
-                    <a href={repo.url} target="_blank" rel="noopener noreferrer" className={rowLink}>
-                      View on GitHub <ArrowUpRight className={nudge} />
-                      <span className="sr-only">
-                        ({repo.name}, opens in a new tab)
-                      </span>
-                    </a>
-                  </RunRow>
-                );
-              })}
-            </Run>
-          </div>
-        </section>
-      )}
 
       <div className="mx-auto flex max-w-6xl flex-wrap gap-3 px-5 pt-14 sm:px-8">
         <Link href="/#side" className={ghost}>
