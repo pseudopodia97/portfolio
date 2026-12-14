@@ -92,7 +92,8 @@ Career, in his words (2026-12-03):
   token handling, auth hardening).
 - Numbers already public on his site: 7+ years; 50,000+ users across AU, US and EU; initial bundle
   19.5 MB to 8.3 MB (57% smaller) with per-chunk CI budgets.
-- Side projects: Powerups (github.com/pseudopodia97/powerups), Claude Code skills; the Claude Code
+- Side projects: Powerups (github.com/pseudopodia97/powerups), Claude Code skills: a context-aware
+  code review and a bug investigator (investigate-bug, shipped 2026-12-14); the Claude Code
   status line (github.com/pseudopodia97/claude-chomper); and Convrt (convrt.in), a production CRM on
   React and Supabase.
 - Public GitHub (github.com/pseudopodia97), as of 2026-12-13: this portfolio, powerups and

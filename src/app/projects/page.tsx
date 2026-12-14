@@ -72,9 +72,11 @@ export default function Projects() {
           <Run tone="night" lead label="Current projects">
             <RunRow id="powerups" title="Powerups" meta="Claude Code skills · Node.js" marker={<Dot />}>
               <p>
-                Claude Code skills that learn the codebase before they act. The first is a code review: it profiles the project, works out what the change is for, follows the feature through the app, and pins each finding to the step where it happens, with the fix and whether the problem was seen running or only read in the code. It can post the review to GitHub or GitLab.
+                Claude Code skills that learn the codebase before they act. There are two. The code review profiles the project, works out what the change is for, follows the feature through the app, and pins each finding to the step where it happens, with the fix and whether the problem was seen running or only read in the code. It can post the review to GitHub or GitLab.
               </p>
-              <p>Next is a bug investigator that reproduces a bug in a real browser, traces it to the root cause and proposes a tested fix.</p>
+              <p>
+                The bug investigator takes a report, a screenshot or a ticket and reproduces the bug in the dev app as a test account, capturing the network requests and errors with secrets removed. It traces that evidence back to the line that causes it, finds the same bug elsewhere, then writes a failing test and the fix. It stops twice for approval: before it changes any code, and before it commits.
+              </p>
               <a href={`${GITHUB}/powerups`} target="_blank" rel="noopener noreferrer" className={rowLink}>
                 View the source on GitHub <ArrowUpRight className={nudge} />
                 <span className="sr-only">(opens in a new tab)</span>
