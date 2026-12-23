@@ -3,6 +3,12 @@ export const LINKEDIN = "https://www.linkedin.com/in/sarthakchitade";
 export const RESUME = "/resume"; // redirects to the Drive file, see next.config.mjs
 export const GITHUB_USER = "pseudopodia97";
 export const GITHUB = `https://github.com/${GITHUB_USER}`;
+export const POWERUPS = `${GITHUB}/powerups`;
+/** Powerups on the Agensi marketplace. Leave empty to hide the link. */
+export const AGENSI_URL = "https://www.agensi.io/creators/sarthak-chitade";
+
+/** Opens a new email to Sarthak with the subject filled in. */
+export const HIRE_MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent("Project enquiry")}`;
 
 /**
  * Shows the projects page (/projects): the "See all projects" button under Side quests, the sitemap
@@ -58,7 +64,7 @@ export const stops: Stop[] = [
     name: "IBM",
     when: "2019–2022",
     tone: "cyan",
-    blurb: "Application developer in Mumbai. Banking projects for ICICI, Bank of Baroda and the Reserve Bank of India.",
+    blurb: "Application developer in Mumbai. Banking projects, including the Reserve Bank of India.",
   },
   {
     id: "gojoko",
@@ -72,7 +78,7 @@ export const stops: Stop[] = [
     id: "iluminr",
     href: "#work",
     name: "iluminr",
-    when: "2024–now",
+    when: "2024–2026",
     tone: "green",
     blurb: "Senior frontend developer, remote. I removed one delivery bottleneck after another: AI agents, code review, design tokens, testing and releases.",
   },
@@ -97,10 +103,10 @@ export const bottlenecks: Bottleneck[] = [
   {
     id: "review-agent",
     title: "Then review was the queue.",
-    body: "So I built a review agent. It is hosted in the cloud, runs on a schedule, and reviews merge requests on its own against rules learned from past review comments and production escapes. Simple findings get fixed automatically.",
+    body: "So I built a review agent that knew the whole product, not just the diff. It ran in the cloud on a schedule and reviewed merge requests on its own, against rules learned from past review comments and production escapes. It replaced CodeRabbit, and simple findings got fixed automatically.",
     measures: [
       { label: "rules learned from", to: "1,200+ review comments" },
-      { label: "runs", to: "twice a day" },
+      { label: "ran", to: "3x a day for the Sydney team" },
     ],
   },
   {
@@ -111,7 +117,7 @@ export const bottlenecks: Bottleneck[] = [
   {
     id: "testing",
     title: "Then testing couldn't keep up.",
-    body: "I built an end-to-end pipeline in Playwright. It drives the app in a real browser against the real dev APIs, not mock data, with daily sanity runs that alert the team.",
+    body: "I moved our end-to-end tests from Protractor to Playwright. The new pipeline drove the app in a real browser against the real dev APIs, not mock data, with daily sanity runs that alerted the team.",
     measures: [
       { label: "post-release run", from: "2 h", to: "20 min" },
       { label: "weekly regression", from: "3 h", to: "under 1 h" },
@@ -125,7 +131,7 @@ export const bottlenecks: Bottleneck[] = [
   {
     id: "feature-flags",
     title: "Then three regions had to ship without colliding.",
-    body: "The product runs in the EU, Australia and the US. I brought in feature flags with Unleash, so a feature rolls out by client, by region or by user, and deliveries for different clients don't collide.",
+    body: "The product runs in the EU, Australia and the US. I brought in feature flags with Unleash, so a feature could roll out by client, by region or by role, and deliveries for different clients didn't collide.",
   },
   {
     id: "security",
@@ -135,7 +141,7 @@ export const bottlenecks: Bottleneck[] = [
   {
     id: "assistant",
     title: "Last, my own mornings.",
-    body: "I built a personal assistant agent that briefs me before I start: what I've been working on, the action items on me, the follow-ups I owe, what to do first, and where my milestones stand.",
+    body: "I built a personal assistant agent that briefed me before I started: what I'd been working on, the action items on me, the follow-ups I owed, what to do first, and where my milestones stood.",
   },
 ];
 
@@ -145,13 +151,65 @@ export const alsoAtIluminr: { text: string; measures?: Measure[] }[] = [
     measures: [{ label: "initial bundle", from: "19.5 MB", to: "8.3 MB" }],
   },
   { text: "Built the Next.js learner app from scratch, with streaming AI feedback and video responses, and took it to production." },
-  { text: "Set up the GitLab CI/CD pipelines the whole company deploys through." },
-  { text: "Own the sprint release across three regions, including hotfixes and client-facing root-cause analyses." },
+  { text: "Set up the GitLab CI/CD pipelines the whole company deployed through." },
+  { text: "Owned the sprint release across three regions, including hotfixes and client-facing root-cause analyses." },
 ];
 
 export const toolkit: { label: string; items: string[] }[] = [
   { label: "Frontend", items: ["React", "Next.js", "Angular (8 to 17)", "TypeScript", "JavaScript", "Micro-frontends", "Tailwind CSS", "RxJS", "Accessibility (WCAG)"] },
   { label: "AI and tooling", items: ["AI agents", "Claude Code", "CLAUDE.md context", "Reusable AI skills", "Spec-driven development"] },
-  { label: "Quality", items: ["Playwright", "Jest", "TDD", "Qase", "CI quality gates", "Grafana Faro", "Lighthouse"] },
-  { label: "Delivery", items: ["AWS (S3, CloudFront, CDK)", "GitLab CI", "GitHub Actions", "Unleash", "Node.js", "Nest.js"] },
+  { label: "Quality", items: ["Playwright", "Jest", "TDD", "Qase", "CI quality gates", "Grafana Faro", "Better Stack", "Lighthouse"] },
+  { label: "Delivery", items: ["AWS (S3, CloudFront, CDK)", "GitLab CI", "GitHub Actions", "Cloudflare", "Unleash", "Node.js", "Nest.js", "Supabase", "Resend"] },
+];
+
+export type Service = { title: string; outcome: string };
+
+/** What a team can hire Sarthak for. One line each, on the outcome. */
+export const services: Service[] = [
+  {
+    title: "AI for engineering teams",
+    outcome: "Claude Code skills and agents, plus AI code review and QA agents with guardrails: dev only, read-only access to tickets, and a person approves every merge.",
+  },
+  {
+    title: "Angular upgrades and migrations",
+    outcome: "Old Angular to modern Angular, or an Angular shell with React micro-frontends. I've shipped both to production.",
+  },
+  {
+    title: "Frontend performance",
+    outcome: "Smaller bundles, better Core Web Vitals, and CI performance budgets that fail the build before a regression ships.",
+  },
+  {
+    title: "Design systems",
+    outcome: "Tokens, component libraries and AI-ready conventions, so people and agents both build on brand.",
+  },
+];
+
+export type CaseStudy = { id: string; title: string; problem: string; did: string; result: string; measure?: Measure };
+
+/** Three short case studies from iluminr. Only numbers Sarthak has published. */
+export const caseStudies: CaseStudy[] = [
+  {
+    id: "bundle",
+    title: "Cutting the bundle 57% with budgets that fail the build",
+    problem: "An Angular shell with React micro-frontends, used by 50,000+ people, loaded a 19.5 MB initial bundle.",
+    did: "Cut the initial bundle down, then added per-chunk budgets to CI, so a build fails before a regression can ship.",
+    result: "The initial bundle went from 19.5 MB to 8.3 MB, and it can't quietly grow back.",
+    measure: { label: "initial bundle", from: "19.5 MB", to: "8.3 MB" },
+  },
+  {
+    id: "playwright",
+    title: "From 2-hour manual testing to 20 minutes with Playwright",
+    problem: "Testing after each release took two hours, and the old Protractor suite couldn't keep up with how fast features shipped.",
+    did: "Moved end-to-end testing from Protractor to Playwright, running in a real browser against the real dev APIs.",
+    result: "Post-release testing dropped from two hours to 20 minutes.",
+    measure: { label: "post-release run", from: "2 h", to: "20 min" },
+  },
+  {
+    id: "reviewer",
+    title: "An AI code reviewer that understands the product, not just the diff",
+    problem: "Code arrived faster than people could review it, and a diff-only review tool didn't know what the product was meant to do.",
+    did: "Built an AI code review agent with the full product as context, and rules learned from 1,200+ past review comments.",
+    result: "It replaced CodeRabbit and ran three times a day for the Sydney team.",
+    measure: { label: "ran", to: "3x a day" },
+  },
 ];

@@ -5,7 +5,7 @@ import Run from "../shared/components/Run";
 import RunRow from "../shared/components/RunRow";
 import StatusLine from "../shared/components/StatusLine";
 import { ArrowLeft, ArrowUpRight } from "../shared/components/Icons";
-import { GITHUB, SHOW_PROJECTS_PAGE } from "../shared/content";
+import { AGENSI_URL, GITHUB, SHOW_PROJECTS_PAGE } from "../shared/content";
 
 const title = "Projects | Sarthak Chitade";
 const description = "Side projects by Sarthak Chitade: Powerups (Claude Code skills), a Claude Code status line, the Convrt CRM and this site.";
@@ -72,13 +72,23 @@ export default function Projects() {
           <Run tone="night" lead label="Current projects">
             <RunRow id="powerups" title="Powerups" meta="Claude Code skills · Node.js" marker={<Dot />}>
               <p>
-                Claude Code skills that learn the codebase before they act. The first is a code review: it profiles the project, works out what the change is for, follows the feature through the app, and pins each finding to the step where it happens, with the fix and whether the problem was seen running or only read in the code. It can post the review to GitHub or GitLab.
+                Claude Code skills that learn the codebase before they act. There are two. The code review profiles the project, works out what the change is for, follows the feature through the app, and pins each finding to the step where it happens, with the fix and whether the problem was seen running or only read in the code. It can post the review to GitHub or GitLab.
               </p>
-              <p>Next is a bug investigator that reproduces a bug in a real browser, traces it to the root cause and proposes a tested fix.</p>
-              <a href={`${GITHUB}/powerups`} target="_blank" rel="noopener noreferrer" className={rowLink}>
-                View the source on GitHub <ArrowUpRight className={nudge} />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
+              <p>
+                The bug investigator takes a report, a screenshot or a ticket and reproduces the bug in the dev app as a test account, capturing the network requests and errors with secrets removed. It traces that evidence back to the line that causes it, finds the same bug elsewhere, then writes a failing test and the fix. It stops twice for approval: before it changes any code, and before it commits.
+              </p>
+              <div className="flex flex-wrap gap-x-6">
+                <a href={`${GITHUB}/powerups`} target="_blank" rel="noopener noreferrer" className={rowLink}>
+                  View the source on GitHub <ArrowUpRight className={nudge} />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+                {AGENSI_URL && (
+                  <a href={AGENSI_URL} target="_blank" rel="noopener noreferrer" className={rowLink}>
+                    Free on Agensi <ArrowUpRight className={nudge} />
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                )}
+              </div>
             </RunRow>
 
             <RunRow id="status-line" title="A status line that eats its context" meta="Python · for Claude Code" marker={<Dot />}>
@@ -95,9 +105,9 @@ export default function Projects() {
               </a>
             </RunRow>
 
-            <RunRow id="convrt" title="Convrt" meta="React · Supabase · LLM-drafted replies" marker={<Dot />}>
+            <RunRow id="convrt" title="Convrt" meta="React · Supabase · Resend · Better Stack · Cloudflare" marker={<Dot />}>
               <p>
-                A production CRM on React and Supabase. My part: the design, the requirements, and replies that an LLM drafts from a lead&apos;s latest message.
+                A full, production-grade CRM. My part: building it on React and Supabase, email through Resend, monitoring with Better Stack, hosting on Cloudflare, plus the design, the requirements, and replies that an LLM drafts from a lead&apos;s latest message.
               </p>
               <a href="https://convrt.in/" target="_blank" rel="noopener noreferrer" className={rowLink}>
                 Visit convrt.in <ArrowUpRight className={nudge} />

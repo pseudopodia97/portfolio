@@ -1,11 +1,11 @@
 import Link from "next/link";
 import Chomper from "../shared/components/Chomper";
 
-// Story, Work and Toolkit live on the home page. Contact is the footer, which every page has.
+// Services, Work and Story live on the home page. Contact is the footer, which every page has.
 const links = [
-  { href: "/#story", label: "Story" },
+  { href: "/#services", label: "Services" },
   { href: "/#work", label: "Work" },
-  { href: "/#toolkit", label: "Toolkit" },
+  { href: "/#story", label: "Story" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -19,7 +19,7 @@ const Header = () => (
         <Chomper eye={false} className="h-7 w-7" />
       </Link>
       <nav aria-label="Main">
-        <ul role="list" className="flex gap-x-5 text-sm sm:gap-x-8">
+        <ul role="list" className="flex gap-x-4 text-sm min-[400px]:gap-x-5 sm:gap-x-8">
           {links.map((link) => (
             <li key={link.href}>
               <Link href={link.href} className="inline-block py-3 text-paper underline decoration-transparent decoration-2 underline-offset-8 transition-colors duration-200 hover:decoration-chomp">
