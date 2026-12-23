@@ -140,3 +140,6 @@ skills-lock.json
 
 # browser test captures
 .playwright-mcp/
+
+# Local Claude Code output, never committed
+/Claude outputs/
