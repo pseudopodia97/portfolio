@@ -12,8 +12,8 @@ const display = Unbounded({ subsets: ["latin"], variable: "--font-display", disp
 const body = Atkinson_Hyperlegible({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-body", display: "swap" });
 const mono = Martian_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
-const title = "Sarthak Chitade";
-const description = "Sarthak Chitade, Senior Frontend Engineer in Pune. 7+ years of React, Next.js and Angular, plus the AI agents, tests and release pipelines that help teams ship without breaking things.";
+const title = "Sarthak Chitade, lead frontend engineer";
+const description = "Lead frontend engineer: Angular, React, AI agents for dev teams. Available for freelance and full-time.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.sarthakchitade.in"),

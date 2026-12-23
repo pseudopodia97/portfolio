@@ -44,7 +44,7 @@ const Story = () => (
           marker={<Dot tone="cyan" />}
         >
           <p>
-            Mostly banking. I worked on projects for ICICI, Bank of Baroda and the Reserve Bank of India, one of them a major project that was inaugurated by the Prime Minister of India.
+            Mostly banking. I worked on projects for banking clients, including the Reserve Bank of India, one of them a major project that was inaugurated by the Prime Minister of India.
           </p>
           <Tags items={["Angular 8", "Java", "Spring Boot", "SQL", "CRM tooling"]} />
         </RunRow>
@@ -57,12 +57,12 @@ const Story = () => (
           marker={<Dot tone="pink" />}
         >
           <p>
-            An early-stage, UK-based fintech startup. I worked across Angular, React, Next.js and Salesforce LWC, with some AWS and Figma.
+            An early-stage, UK-based fintech startup. I was the first frontend developer, built the frontend team, and took four products from requirements to delivery.
           </p>
           <p>
-            I integrated Butter CMS into the platform and worked on SEO, because the product was customer-facing and had to be found. I also moved one application from Thymeleaf to Angular, and upgraded another from Angular 8 to Angular 15.
+            I migrated apps from Angular 8 and Thymeleaf to Angular 15/16, React and Next.js, with Lighthouse scores of 90+, and built a shared component library with test-driven development. I also integrated Butter CMS and worked on SEO, because the product was customer-facing and had to be found. Along the way I worked with Salesforce LWC, some AWS and Figma.
           </p>
-          <Tags items={["Angular", "React", "Next.js", "Salesforce LWC", "Butter CMS", "SEO", "AWS", "Figma"]} />
+          <Tags items={["Angular 15/16", "React", "Next.js", "Component library", "TDD", "Lighthouse 90+", "Salesforce LWC", "Butter CMS", "SEO", "AWS", "Figma"]} />
         </RunRow>
       </Run>
     </div>

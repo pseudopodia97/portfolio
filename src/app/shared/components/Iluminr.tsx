@@ -1,30 +1,10 @@
 import Run from "./Run";
 import RunRow from "./RunRow";
-import { ArrowRight } from "./Icons";
-import { alsoAtIluminr, bottlenecks, type Measure } from "../content";
+import Measures from "./Measures";
+import { alsoAtIluminr, bottlenecks } from "../content";
 
 const Ordinal = ({ n }: { n: number }) => (
   <span className="grid h-9 w-9 place-items-center rounded-full bg-night font-display text-sm font-bold text-chomp">{n}</span>
-);
-
-const Measures = ({ items }: { items: Measure[] }) => (
-  <dl className="flex flex-wrap gap-x-8 gap-y-2 pt-1">
-    {items.map((measure) => (
-      <div key={measure.label} className="flex flex-wrap items-baseline gap-x-2">
-        <dt className="text-sm text-dim">{measure.label}</dt>
-        <dd className="font-bold tabular-nums">
-          {measure.from && (
-            <>
-              {measure.from}
-              <span className="sr-only"> down to </span>
-              <ArrowRight className="mx-1.5" />
-            </>
-          )}
-          {measure.to}
-        </dd>
-      </div>
-    ))}
-  </dl>
 );
 
 /** The yellow field arrives and leaves on a wide arc, never a straight edge. */
@@ -44,10 +24,10 @@ const Iluminr = () => (
           At iluminr, the bottleneck kept moving. I followed it.
         </h2>
         <p className="mt-6 max-w-measure text-lg leading-relaxed">
-          iluminr is a crisis-management SaaS platform with 50,000+ users across Australia, the US and the EU, built by a small team split between Sydney and India. I work on it in Angular, React and Next.js, with Nest.js and Node.js behind it and AWS underneath.
+          iluminr is a crisis-management SaaS platform with 50,000+ users across Australia, the US and the EU, built by a small team split between Sydney and India. I worked on it in Angular, React and Next.js, with Nest.js and Node.js behind it and AWS underneath.
         </p>
         <p className="mt-3 text-sm text-dim">
-          Senior Frontend Developer · Remote (Sydney, AU) · November 2024 – now
+          Senior Frontend Developer · Remote (Sydney, AU) · November 2024 – December 2026
         </p>
 
         <div className="mt-14 sm:mt-20">

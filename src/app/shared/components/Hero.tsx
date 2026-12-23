@@ -2,6 +2,7 @@ import Image from "next/image";
 import Chomper from "./Chomper";
 import CareerTrack from "./CareerTrack";
 import { ArrowDown, Download } from "./Icons";
+import Availability from "./Availability";
 import { RESUME } from "../content";
 
 const Hero = () => (
@@ -9,6 +10,7 @@ const Hero = () => (
     <div className="mx-auto max-w-6xl px-5 sm:px-8">
       <div className="lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-8">
         <div className="pt-8 sm:pt-12 lg:col-span-7 lg:pb-20">
+          <Availability className="mb-7" />
           <h1 className="font-display text-[clamp(2.75rem,16.5vw,6rem)] font-black lowercase leading-[0.94] tracking-[-0.03em]">
             <span className="sr-only">Sarthak Chitade</span>
             <span aria-hidden="true" className="block">sarthak</span>
@@ -29,7 +31,7 @@ const Hero = () => (
               className="mt-1 h-14 w-14 shrink-0 rounded-full object-cover object-[50%_32%] lg:hidden"
             />
             <p className="max-w-[32ch] text-xl leading-snug sm:text-2xl">
-              Frontend engineer, 7+ years in. I find what&apos;s slowing a team down, fix it, then go after the next thing.
+              Frontend engineer, 7.5 years in. I find what&apos;s slowing a team down, fix it, then go after the next thing.
             </p>
           </div>
           <p className="mt-4 max-w-[54ch] text-dim">
@@ -41,7 +43,7 @@ const Hero = () => (
               Download resume <Download className="transition-transform duration-200 group-hover:translate-y-0.5" />
             </a>
             <a href="#contact" className="group inline-flex items-center gap-2 rounded-full border border-paper/30 px-6 py-3 font-bold transition-colors duration-200 hover:border-paper">
-              Get in touch <ArrowDown className="transition-transform duration-200 group-hover:translate-y-0.5" />
+              Hire me / Book a call <ArrowDown className="transition-transform duration-200 group-hover:translate-y-0.5" />
             </a>
           </div>
         </div>
