@@ -10,7 +10,6 @@ const Hero = () => (
     <div className="mx-auto max-w-6xl px-5 sm:px-8">
       <div className="lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-8">
         <div className="pt-8 sm:pt-12 lg:col-span-7 lg:pb-20">
-          <Availability className="mb-7" />
           <h1 className="font-display text-[clamp(2.75rem,16.5vw,6rem)] font-black lowercase leading-[0.94] tracking-[-0.03em]">
             <span className="sr-only">Sarthak Chitade</span>
             <span aria-hidden="true" className="block">sarthak</span>
@@ -46,6 +45,7 @@ const Hero = () => (
               Hire me / Book a call <ArrowDown className="transition-transform duration-200 group-hover:translate-y-0.5" />
             </a>
           </div>
+          <Availability className="mt-5" />
         </div>
 
         <div className="relative hidden h-[33rem] lg:col-span-5 lg:block">

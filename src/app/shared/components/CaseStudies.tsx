@@ -1,13 +1,17 @@
+import Run from "./Run";
+import RunRow from "./RunRow";
 import Measures from "./Measures";
 import { caseStudies } from "../content";
 
+const Dot = () => <span className="block h-4 w-4 rounded-full bg-paper ring-4 ring-night" />;
+
 const steps = [
-  { key: "problem", label: "Problem" },
-  { key: "did", label: "What I did" },
-  { key: "result", label: "Result" },
+  { key: "problem", label: "Problem." },
+  { key: "did", label: "What I did." },
+  { key: "result", label: "Result." },
 ] as const;
 
-/** Three short case studies: problem, what I did, result. */
+/** Three short case studies on a rail: problem, what I did, result, then the measure. */
 const CaseStudies = () => (
   <section id="case-studies" aria-labelledby="case-studies-title" className="mx-auto max-w-6xl px-5 pt-20 sm:px-8 sm:pt-28">
     <h2 id="case-studies-title" className="h2">
@@ -15,32 +19,20 @@ const CaseStudies = () => (
     </h2>
     <p className="mt-5 max-w-measure text-dim">Three problems I took from start to finish at iluminr.</p>
 
-    <ul role="list" className="mt-12 grid gap-4 lg:grid-cols-3">
-      {caseStudies.map((study) => (
-        <li key={study.id}>
-          <article aria-labelledby={`case-${study.id}`} className="flex h-full flex-col rounded-3xl bg-night-raised p-6 sm:p-8">
-            <h3 id={`case-${study.id}`} className="font-display text-lg font-bold leading-[1.25] [text-wrap:balance] sm:text-xl">
-              {study.title}
-            </h3>
-            <dl className="mt-6 space-y-4">
-              {steps.map((step) => (
-                <div key={step.key}>
-                  <dt className={`num text-xs ${step.key === "result" ? "text-chomp" : "text-dim"}`}>{step.label}</dt>
-                  <dd className="mt-1 text-[0.9375rem] leading-relaxed">{study[step.key]}</dd>
-                </div>
-              ))}
-            </dl>
-            {study.measure && (
-              <div className="mt-auto pt-6">
-                <div className="pellet-top pt-5">
-                  <Measures items={[study.measure]} />
-                </div>
-              </div>
-            )}
-          </article>
-        </li>
-      ))}
-    </ul>
+    <div className="mt-12 sm:mt-16">
+      <Run tone="night" lead label="Case studies">
+        {caseStudies.map((study) => (
+          <RunRow key={study.id} id={`case-${study.id}`} title={study.title} marker={<Dot />}>
+            {steps.map((step) => (
+              <p key={step.key}>
+                <strong>{step.label}</strong> {study[step.key]}
+              </p>
+            ))}
+            <Measures items={[study.measure]} />
+          </RunRow>
+        ))}
+      </Run>
+    </div>
   </section>
 );
 

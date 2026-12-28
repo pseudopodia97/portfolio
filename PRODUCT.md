@@ -33,7 +33,9 @@ a list of tools is not.
 
 ## Operating Context
 
-- Two pages: the story (`/`) and all side projects (`/projects`). Next.js 14 app router, Tailwind,
+- Two pages: the story (`/`) and all side projects (`/projects`), plus an in-world 404 page. The share
+  card (`opengraph-image.tsx`) and home-screen icon are drawn in code from the chomper and the name
+  lockup; the fonts they need live in `src/app/fonts`. Next.js 14 app router, Tailwind,
   TypeScript, static output on Vercel. `/projects` lists only his current projects; older GitHub
   repositories are deliberately not shown.
 - Linked from his resume PDF, LinkedIn and email signature. The resume itself is served at `/resume`,
