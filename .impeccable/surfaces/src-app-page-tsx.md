@@ -21,7 +21,7 @@ OWN-WORLD: Arcade cabinet art, printed flat. Night ink ground `#0B0D12`, screen-
 
 STORY: The visitor understands in one screen who he is and where he has worked; believes he removes delivery bottlenecks one after another because the chain is shown in order with its measures; then downloads the resume or emails him.
 
-FIRST VIEWPORT: Left, the name stacked in two lines at up to 6rem with the chomper as the C, a two-sentence thesis, and two pills (Download resume, Get in touch). Right, his black-and-white portrait melting into the ground. Full width below, the curved career track: a pencil line from the sketchbook, pellets from IBM on, four stops as buttons, the chomper walking it once.
+FIRST VIEWPORT: Left, the name stacked in two lines at up to 6rem with the chomper as the C, a two-sentence thesis, two pills (Download resume, Hire me / Book a call), and under them the availability line: a small chomper, three pellets and one linked sentence. Right, his black-and-white portrait melting into the ground. Full width below, the curved career track: a pencil line from the sketchbook, pellets from IBM on, four stops as buttons, the chomper walking it once.
 
 FORM: arcade cabinet art. seed: none (pinned) "keep the arcade idea, show me a dark version, or some other style, not boxy design". A roll was still dealt (seed:54c4c7033ad43f8a) and its challengers weighed and declined; each donated a discipline: silkscreen poster, colour as flat fields that own whole regions around one emblem; hand-drawn zine, the track starts as a pencil line; night instrument panel, measures show before and after, not a lone value; forge, one bottleneck per full-width row.
 

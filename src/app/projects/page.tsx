@@ -16,8 +16,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/projects" },
   // Kept out of search results while the page is unlisted.
   robots: { index: SHOW_PROJECTS_PAGE, follow: true },
-  openGraph: { type: "website", url: "/projects", title, description, images: [{ url: "/Profile_photo.jpg", alt: "Sarthak Chitade" }] },
-  twitter: { card: "summary", title, description, images: ["/Profile_photo.jpg"] },
+  // A page that sets its own cards has to name the share image again.
+  openGraph: { type: "website", url: "/projects", siteName: "Sarthak Chitade", title, description, images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Sarthak Chitade, frontend engineer" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
 };
 
 const ghost = "group inline-flex items-center gap-2 rounded-full border border-paper/30 px-6 py-3 font-bold transition-colors duration-200 hover:border-paper";

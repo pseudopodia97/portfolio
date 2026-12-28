@@ -222,7 +222,7 @@ Two half-discs of radius 50 sharing a centre, the upper one carrying a single ey
 
 ### Buttons
 - **Shape:** full pill, 12px by 24px padding, bold body type, icon after the label with an 8px gap.
-- **Primary:** Chomper Yellow ground, Night Ink text. One per group (Download resume in the hero, Copy email in the footer).
+- **Primary:** Chomper Yellow ground, Night Ink text. One per group (Download resume in the hero, Hire me / Book a call in the footer, Back to the start on the 404 page).
 - **Ghost:** transparent, paper text, 1px paper border at 30%.
 - **Hover / Focus:** primary turns to Paper; ghost border goes to full Paper; both over 200ms, colour only. The trailing icon nudges 2px in its own direction (down for download and scroll, up and right for external). Focus is a 3px Chomper Yellow outline offset 4px, on every focusable element; on the yellow field the outline is Night Ink.
 
@@ -258,6 +258,12 @@ A 4rem bar inside the page column, not sticky: the eyeless chomper on the left a
 ### Text Links
 Underlined, with the underline at 45% of the text colour rising to full on hover (200ms), offset 0.22em, 0.08em thick. Standalone links are bold and end in an arrow icon.
 
+### Availability Line
+A short stretch of track under the hero actions: a 1.25rem chomper, three 5px pellets in the `--pellet` slot, then one underlined line of meta-size text. It links to the contact section and the chomper chomps on hover and focus. It carries no pill, no dot and no spot ink; availability is "what the chomper goes after next", not a status light.
+
+### Services, Case Studies and Side Work
+All three are runs: the same pellet rail and rows as the story, with a paper stop dot as the marker. A service row is compact (title, one sentence). A case study row carries three paragraphs whose first words are bold run-ins (Problem, What I did, Result) and ends on its measure. Convrt, Powerups and the status line share one run, Convrt first. No numerals, icons, columns or containers.
+
 ### Pellet Rule and Footer Run
 The divider is a pellet rule along the top edge of a block (toolkit groups, the footer's last line). The footer opens with the last stretch of track at a larger size: a 3rem to 3.5rem chomper facing a row of 7px pellets on a 28px pitch.
 
@@ -279,7 +285,7 @@ A night-raised pill in mono at 0.75rem: a small chomper, a row of 5px yellow pel
 
 ### Don't:
 - **Don't** draw Pac-Man. No ghosts, no maze walls, no cherries, no borrowed artwork, no arcade typefaces or pixel fonts.
-- **Don't** add boxes, cards or panels. Content hangs from a rail or sits in the column; it is never wrapped in a bordered or filled rectangle.
+- **Don't** add boxes, cards or panels. Content hangs from a rail or sits in the column; it is never wrapped in a bordered or filled rectangle. (The services, case studies and Convrt shipped as cards for two days in December 2026 and were rebuilt as rail rows.)
 - **Don't** add shadows, glows, blurs or gradient-filled surfaces. Separation is a knockout ring or a change of ground.
 - **Don't** let two grounds meet on a straight edge.
 - **Don't** use yellow as a heading, body text or decorative border colour (see the One Yellow Rule), and don't use a spot ink for anything but its career stop.

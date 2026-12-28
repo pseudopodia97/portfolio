@@ -184,7 +184,7 @@ export const services: Service[] = [
   },
 ];
 
-export type CaseStudy = { id: string; title: string; problem: string; did: string; result: string; measure?: Measure };
+export type CaseStudy = { id: string; title: string; problem: string; did: string; result: string; measure: Measure };
 
 /** Three short case studies from iluminr. Only numbers Sarthak has published. */
 export const caseStudies: CaseStudy[] = [
@@ -210,6 +210,6 @@ export const caseStudies: CaseStudy[] = [
     problem: "Code arrived faster than people could review it, and a diff-only review tool didn't know what the product was meant to do.",
     did: "Built an AI code review agent with the full product as context, and rules learned from 1,200+ past review comments.",
     result: "It replaced CodeRabbit and ran three times a day for the Sydney team.",
-    measure: { label: "ran", to: "3x a day" },
+    measure: { label: "review runs, on its own schedule", to: "3x a day" },
   },
 ];
